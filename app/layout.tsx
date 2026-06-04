@@ -1,9 +1,21 @@
 import type { Metadata } from 'next'
-import { Geist } from 'next/font/google'
+import { Plus_Jakarta_Sans, Inter } from 'next/font/google'
 import './globals.css'
-import NavLink from '@/components/NavLink'
+import Sidebar from '@/components/Sidebar'
 
-const geist = Geist({ subsets: ['latin'] })
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  variable: '--font-jakarta',
+  weight: ['400', '500', '600', '700', '800'],
+  display: 'swap',
+})
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  weight: ['300', '400', '500', '600'],
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
   title: 'RH Facturation',
@@ -12,16 +24,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${geist.className} h-full`}>
-      <body className="bg-gray-50 min-h-full">
-        <nav className="bg-white border-b border-gray-200 px-6 py-3 flex items-center gap-1">
-          <span className="font-semibold text-gray-900 mr-6">RH Facturation</span>
-          <NavLink href="/dashboard">Tableau de bord</NavLink>
-          <NavLink href="/invoices">Missions</NavLink>
-          <NavLink href="/import">Import</NavLink>
-          <NavLink href="/settings">Paramètres</NavLink>
-        </nav>
-        <main className="max-w-7xl mx-auto px-6 py-8">{children}</main>
+    <html lang="fr" className={`${jakarta.variable} ${inter.variable} h-full`}>
+      <body className="h-full bg-[#F7F6F3]">
+        <div className="flex h-full">
+          <Sidebar />
+          <main className="flex-1 pl-64 min-h-screen">
+            <div className="max-w-6xl mx-auto px-8 py-10">
+              {children}
+            </div>
+          </main>
+        </div>
       </body>
     </html>
   )

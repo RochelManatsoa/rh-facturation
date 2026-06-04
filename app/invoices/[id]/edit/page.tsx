@@ -29,7 +29,10 @@ export default async function EditMissionPage({ params }: { params: Promise<{ id
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold text-gray-900">Modifier la mission</h1>
+      <div>
+        <h1 className="font-display text-2xl font-bold text-slate-900">Modifier la mission</h1>
+        <p className="text-slate-500 text-sm mt-0.5">{mission.missionTitle} · {mission.clientName}</p>
+      </div>
       <MissionForm initial={initial} missionId={id} />
     </div>
   )

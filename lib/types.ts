@@ -8,8 +8,15 @@ export const STATUS_LABELS: Record<InvoiceStatus, string> = {
 }
 
 export const STATUS_COLORS: Record<InvoiceStatus, string> = {
-  TO_INVOICE: 'bg-blue-100 text-blue-800',
-  INVOICED: 'bg-green-100 text-green-800',
-  LATE: 'bg-red-100 text-red-800',
-  CANCELLED: 'bg-gray-100 text-gray-600',
+  TO_INVOICE: 'bg-blue-50 text-blue-700 border border-blue-100',
+  INVOICED:   'bg-emerald-50 text-emerald-700 border border-emerald-100',
+  LATE:       'bg-red-50 text-red-600 border border-red-100',
+  CANCELLED:  'bg-slate-100 text-slate-500 border border-slate-200',
+}
+
+export const STATUS_DOT: Record<InvoiceStatus, string> = {
+  TO_INVOICE: 'bg-blue-500',
+  INVOICED:   'bg-emerald-500',
+  LATE:       'bg-red-500',
+  CANCELLED:  'bg-slate-400',
 }
