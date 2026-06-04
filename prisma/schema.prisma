@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Mission {
+  id                 String        @id @default(cuid())
+  clientName         String
+  clientEmail        String
+  talentName         String
+  missionTitle       String
+  invoiceAmount      Float
+  currency           String        @default("EUR")
+  billingDate        DateTime
+  periodStart        DateTime
+  periodEnd          DateTime
+  invoiceStatus      InvoiceStatus @default(TO_INVOICE)
+  internalNote       String?
+  lastReminderSentAt DateTime?
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+  reminders          Reminder[]
+}
+
+model Reminder {
+  id        String   @id @default(cuid())
+  missionId String
+  mission   Mission  @relation(fields: [missionId], references: [id], onDelete: Cascade)
+  sentAt    DateTime @default(now())
+  sentTo    String
+  subject   String
+  body      String?
+}
+
+model Setting {
+  key   String @id
+  value String
+}
+
+enum InvoiceStatus {
+  TO_INVOICE
+  INVOICED
+  LATE
+  CANCELLED
+}
