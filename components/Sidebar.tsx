@@ -1,6 +1,6 @@
 'use client'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 
 const nav = [
   {
@@ -48,8 +48,28 @@ const nav = [
   },
 ]
 
-export default function Sidebar() {
+interface SidebarProps {
+  userEmail: string
+  userName: string
+}
+
+export default function Sidebar({ userEmail, userName }: SidebarProps) {
   const pathname = usePathname()
+  const router = useRouter()
+
+  async function logout() {
+    await fetch('/api/auth/logout', { method: 'POST' })
+    router.push('/login')
+    router.refresh()
+  }
+
+  const initials = userName
+    .split(' ')
+    .map((p) => p[0])
+    .filter(Boolean)
+    .slice(0, 2)
+    .join('')
+    .toUpperCase()
 
   return (
     <aside className="fixed inset-y-0 left-0 w-64 bg-slate-900 flex flex-col z-20">
@@ -92,9 +112,28 @@ export default function Sidebar() {
         })}
       </nav>
 
-      {/* Footer */}
-      <div className="px-5 py-4 border-t border-slate-800">
-        <p className="text-slate-600 text-[10px]">v1.0.0 · RH Facturation</p>
+      {/* User + logout */}
+      <div className="px-3 py-3 border-t border-slate-800 space-y-2">
+        <div className="flex items-center gap-3 px-2 py-2">
+          <div className="w-8 h-8 rounded-full bg-slate-700 text-slate-200 flex items-center justify-center text-[11px] font-semibold shrink-0">
+            {initials || '·'}
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="text-slate-200 text-xs font-medium truncate">{userName}</p>
+            <p className="text-slate-500 text-[10px] truncate">{userEmail}</p>
+          </div>
+        </div>
+        <button
+          onClick={logout}
+          className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-white/[0.06] transition-colors"
+        >
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M5 1H2.5A1.5 1.5 0 001 2.5v9A1.5 1.5 0 002.5 13H5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
+            <path d="M9 4l3 3-3 3M12 7H6" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+          Se déconnecter
+        </button>
+        <p className="px-2 text-slate-600 text-[10px]">v1.0.0 · RH Facturation</p>
       </div>
     </aside>
   )

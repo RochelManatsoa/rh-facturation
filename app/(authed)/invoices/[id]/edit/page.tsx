@@ -18,7 +18,7 @@ export default async function EditMissionPage({ params }: { params: Promise<{ id
     clientEmail: mission.clientEmail,
     talentName: mission.talentName,
     missionTitle: mission.missionTitle,
-    invoiceAmount: String(mission.invoiceAmount),
+    invoiceAmount: mission.invoiceAmount === null ? '' : String(mission.invoiceAmount),
     currency: mission.currency,
     billingDate: toDateInput(mission.billingDate),
     periodStart: toDateInput(mission.periodStart),

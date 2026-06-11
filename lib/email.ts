@@ -15,17 +15,19 @@ function buildHtml(params: {
   missionTitle: string
   clientName: string
   talentName: string
-  invoiceAmount: number
+  invoiceAmount: number | null
   currency: string
   billingDate: string
   periodStart: string
   periodEnd: string
 }) {
-  const fmtAmount = params.invoiceAmount.toLocaleString('fr-FR', {
-    style: 'currency',
-    currency: params.currency,
-    minimumFractionDigits: 2,
-  })
+  const fmtAmount = params.invoiceAmount === null
+    ? '—'
+    : params.invoiceAmount.toLocaleString('fr-FR', {
+        style: 'currency',
+        currency: params.currency,
+        minimumFractionDigits: 2,
+      })
 
   const row = (label: string, value: string) => `
     <tr>
@@ -142,7 +144,7 @@ export async function sendReminderEmail(params: {
   missionTitle: string
   clientName: string
   talentName: string
-  invoiceAmount: number
+  invoiceAmount: number | null
   currency: string
   billingDate: Date
   periodStart: Date
@@ -168,7 +170,7 @@ Une mission est en attente de facturation.
 Mission     : ${params.missionTitle}
 Client      : ${params.clientName}
 Talent      : ${params.talentName}
-Montant     : ${params.invoiceAmount.toFixed(2)} ${params.currency}
+Montant     : ${params.invoiceAmount === null ? '—' : `${params.invoiceAmount.toFixed(2)} ${params.currency}`}
 Facturation : ${fmtStr.billingDate}
 Période     : ${fmtStr.periodStart} – ${fmtStr.periodEnd}
 

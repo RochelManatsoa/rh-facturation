@@ -28,13 +28,21 @@ function parseDate(v: string | undefined): Date {
   return d
 }
 
+function parseAmount(v: string | number | undefined): number | null {
+  if (v === null || v === undefined) return null
+  const raw = String(v).trim()
+  if (raw === '') return null
+  const n = parseFloat(raw)
+  return Number.isFinite(n) ? n : null
+}
+
 function toMissionData(row: RawRow) {
   return {
     clientName: String(row.clientName ?? '').trim(),
     clientEmail: String(row.clientEmail ?? '').trim(),
     talentName: String(row.talentName ?? '').trim(),
     missionTitle: String(row.missionTitle ?? '').trim(),
-    invoiceAmount: parseFloat(String(row.invoiceAmount ?? '0')),
+    invoiceAmount: parseAmount(row.invoiceAmount),
     currency: String(row.currency ?? 'EUR').trim(),
     billingDate: parseDate(row.billingDate),
     periodStart: parseDate(row.periodStart),

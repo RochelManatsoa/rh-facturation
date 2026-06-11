@@ -48,10 +48,14 @@ export default function MissionForm({ initial, missionId }: Props) {
     try {
       const url = missionId ? `/api/invoices/${missionId}` : '/api/invoices'
       const method = missionId ? 'PUT' : 'POST'
+      const trimmedAmount = values.invoiceAmount.trim()
       const res = await fetch(url, {
         method,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...values, invoiceAmount: parseFloat(values.invoiceAmount) }),
+        body: JSON.stringify({
+          ...values,
+          invoiceAmount: trimmedAmount === '' ? null : parseFloat(trimmedAmount),
+        }),
       })
       if (!res.ok) throw new Error(await res.text())
       router.push('/invoices')
@@ -96,9 +100,9 @@ export default function MissionForm({ initial, missionId }: Props) {
           {field('Titre de la mission', 'missionTitle')}
           {field('Date de facturation', 'billingDate', 'date')}
           <div>
-            <label className={labelCls}>Montant HT<span className="text-orange-400 ml-0.5">*</span></label>
+            <label className={labelCls}>Montant HT <span className="text-slate-400 font-normal normal-case tracking-normal">(optionnel)</span></label>
             <div className="flex gap-2">
-              <input type="number" step="0.01" required value={values.invoiceAmount}
+              <input type="number" step="0.01" value={values.invoiceAmount}
                 onChange={(e) => set('invoiceAmount', e.target.value)}
                 className={`${inputCls} flex-1`} placeholder="0.00" />
               <select value={values.currency} onChange={(e) => set('currency', e.target.value)}

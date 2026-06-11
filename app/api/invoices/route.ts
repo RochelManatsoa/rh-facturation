@@ -27,6 +27,12 @@ export async function GET(req: NextRequest) {
   return Response.json(missions)
 }
 
+function parseAmount(v: unknown): number | null {
+  if (v === null || v === undefined || v === '') return null
+  const n = typeof v === 'number' ? v : parseFloat(String(v))
+  return Number.isFinite(n) ? n : null
+}
+
 export async function POST(req: NextRequest) {
   const body = await req.json()
   const mission = await prisma.mission.create({
@@ -35,7 +41,7 @@ export async function POST(req: NextRequest) {
       clientEmail: body.clientEmail,
       talentName: body.talentName,
       missionTitle: body.missionTitle,
-      invoiceAmount: parseFloat(body.invoiceAmount),
+      invoiceAmount: parseAmount(body.invoiceAmount),
       currency: body.currency ?? 'EUR',
       billingDate: new Date(body.billingDate),
       periodStart: new Date(body.periodStart),

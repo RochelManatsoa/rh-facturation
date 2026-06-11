@@ -10,7 +10,7 @@ interface Mission {
   clientEmail: string
   talentName: string
   missionTitle: string
-  invoiceAmount: number
+  invoiceAmount: number | null
   currency: string
   billingDate: string
   invoiceStatus: InvoiceStatus
@@ -45,8 +45,8 @@ function InvoicesList() {
   }
 
   const fmt = (d: string) => new Date(d).toLocaleDateString('fr-FR')
-  const fmtAmount = (n: number, c: string) =>
-    n.toLocaleString('fr-FR', { style: 'currency', currency: c })
+  const fmtAmount = (n: number | null, c: string) =>
+    n === null ? '—' : n.toLocaleString('fr-FR', { style: 'currency', currency: c })
 
   return (
     <div className="space-y-6">
