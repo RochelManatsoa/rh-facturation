@@ -122,7 +122,7 @@ Cliquer **Save** puis **Restart**. L'app est en ligne sur https://rh.olona-talen
 source /home/USER/nodevenv/apps/rh-facturation/20/bin/activate
 cd ~/apps/rh-facturation
 git pull
-npm ci
+npm ci --omit=dev=false
 npx prisma generate
 npx prisma migrate deploy
 npm run build
